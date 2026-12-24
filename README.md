@@ -18,22 +18,32 @@ Please place this h5 file in the same directory as the notebooks or scripts befo
 
 ## Requirements
 - pandas
-- tensorflow >= 2.0
-- h5py == 2.10
+- tensorflow >= 2.0 (tested with TensorFlow 2.22 / Keras 3)
+- openpyxl, only if you want `xlsx` output
+
+The models are saved in the older HDF5 format, so they are loaded with
+`compile=False`: the stored optimizer settings can no longer be read by Keras 3
+and are not needed to make predictions.
 
 ### Conda environment
-Optionally, you can create a conda environment with the packages needed to reproduce the results using the `conda-env.txt` file:
+Optionally, you can recreate the original (2021, macOS) environment with the
+`conda-env.txt` file:
 
 `conda create --name <myenv> --file conda-env.txt`
 
-where `<myenv>` is the name of your desired environment.
+where `<myenv>` is the name of your desired environment. This file pins the
+exact builds used for the publication and only works on macOS x86-64; on any
+other machine install pandas and tensorflow normally.
 
 ## Wrapper script
 It is possible to run the entire prediction pipeline using the wrapper script `lspred.py`. 
 For correct use you need to specify as input file the appropriate `.tsv` file or files resulting 
 from the genome-properties annotation. 
 
-`python lspred.py test_files/TABLE_Nothophytophthora_sp.tsv `
+`python lspred.py test_files/TABLE_Nothophytophthora_sp.tsv`
+
+By default the model is read from `lspred_15_2_21.h5` in the repository
+directory; use `-m` to point somewhere else.
 
 Optionally, it is possible to specify an output format from the following:
 `tsv`, `csv`, `html` with the flag `-f`; as well as an output file name to which the results are written with the flag `-o`.
